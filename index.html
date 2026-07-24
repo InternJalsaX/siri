@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siri Beauty Spot & Makeover | Luxury Salon & Doorstep Home Services</title>
+  <meta name="description" content="Experience bespoke beauty at Siri Beauty Spot & Makeover. Hair Styling, Saree Draping, Gel Nails, HD Makeup, Skin Spa, and Doorstep Home Services (Waxing, Threading, Facials, Mani-Pedi).">
+  <meta name="theme-color" content="#FDF6F8">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcement">
+    <div class="container announcement-content">
+      <span><strong>Doorstep Home Services Available:</strong> Enjoy 20% off on Waxing, Threading, Facials & Spa Mani-Pedi at your home!</span>
+      <button class="announcement-close" aria-label="Close announcement" onclick="document.getElementById('announcement').style.display='none'">&times;</button>
+    </div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="#home" onclick="showMainHomeView()" class="brand-logo">
+        <span class="logo-mark">S</span>
+        <div class="logo-text">
+          <span class="brand-name">Siri<span class="highlight-x"> Beauty Spot</span></span>
+          <span class="brand-sub">& Makeover</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#home" onclick="showMainHomeView()" class="nav-link active">Home</a>
+          </li>
+
+          <!-- Dropdown Menu for Services -->
+          <li class="nav-item dropdown" id="servicesDropdown">
+            <a href="#services" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              Services Menu
+              <svg class="dropdown-chevron" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            
+            <div class="dropdown-menu megamenu">
+              <div class="megamenu-header">
+                <span class="megamenu-title">Our Premium Offerings</span>
+                <span class="megamenu-subtitle">Select a service to view full dedicated page</span>
+              </div>
+              <div class="megamenu-grid">
+                
+                <a href="#service-view" onclick="openServicePage('hair');" class="megamenu-card">
+                  <div class="megamenu-info">
+                    <h4>Hair Styling</h4>
+                    <p>Balayage, Keratin, Precision Cut & Spa</p>
+                  </div>
+                </a>
+
+                <a href="#service-view" onclick="openServicePage('draping');" class="megamenu-card">
+                  <div class="megamenu-info">
+                    <h4>Draping</h4>
+                    <p>Bridal Saree & Dupatta Couture Draping</p>
+                  </div>
+                </a>
+
+                <a href="#service-view" onclick="openServicePage('nails');" class="megamenu-card">
+                  <div class="megamenu-info">
+                    <h4>Nails</h4>
+                    <p>Gel Extensions, Chrome Art & Spa Mani-Pedi</p>
+                  </div>
+                </a>
+
+                <a href="#service-view" onclick="openServicePage('makeup');" class="megamenu-card">
+                  <div class="megamenu-info">
+                    <h4>Makeup Services</h4>
+                    <p>Bridal HD, Airbrush Glam & Party Makeup</p>
+                  </div>
+                </a>
+
+                <a href="#service-view" onclick="openServicePage('skin');" class="megamenu-card">
+                  <div class="megamenu-info">
+                    <h4>Skin Spa</h4>
+                    <p>HydraFacial, Glow Therapy & Anti-Aging</p>
+                  </div>
+                </a>
+
+                <a href="#service-view" onclick="openServicePage('home');" class="megamenu-card megamenu-card-wide" style="border: 1px dashed var(--primary-pink); background: var(--primary-pink-soft);">
+                  <div class="megamenu-info">
+                    <h4 style="color: var(--primary-pink);">Doorstep Home Services</h4>
+                    <p>Waxing (Full Body / Hand / Leg), Threading, Herbal Facials & Mani-Pedi at Home</p>
+                  </div>
+                </a>
+
+              </div>
+              <div class="megamenu-footer">
+                <span>Looking for doorstep beauty? <a href="#service-view" onclick="openServicePage('home')" class="link-styled">Book Home Salon Services</a></span>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#gallery" onclick="showMainHomeView()" class="nav-link">Work Gallery</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#packages" onclick="showMainHomeView()" class="nav-link">Packages</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#testimonials" onclick="showMainHomeView()" class="nav-link">Reviews</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#contact" onclick="showMainHomeView()" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="quickCallBtn" onclick="window.location.href='tel:+919876543210'">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+91 98765 43210</span>
+        </button>
+        <button class="btn btn-primary" id="headerBookBtn" onclick="openBookingModal()">
+          Book Appointment
+        </button>
+        
+        <!-- Mobile Navigation Toggle -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="brand-name">Siri<span class="highlight-x"> Beauty Spot</span></span>
+      <button class="drawer-close" onclick="toggleMobileNav()">&times;</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="#home" onclick="showMainHomeView(); toggleMobileNav();">Home</a></li>
+      <li class="drawer-dropdown">
+        <span class="drawer-dropdown-title">Services Pages Menu</span>
+        <ul class="drawer-subnav">
+          <li><a href="#service-view" onclick="openServicePage('hair'); toggleMobileNav();">Hair Styling</a></li>
+          <li><a href="#service-view" onclick="openServicePage('draping'); toggleMobileNav();">Saree & Dupatta Draping</a></li>
+          <li><a href="#service-view" onclick="openServicePage('nails'); toggleMobileNav();">Nails Art & Spa</a></li>
+          <li><a href="#service-view" onclick="openServicePage('makeup'); toggleMobileNav();">Makeup Services</a></li>
+          <li><a href="#service-view" onclick="openServicePage('skin'); toggleMobileNav();">Skin Spa & Facials</a></li>
+          <li><a href="#service-view" onclick="openServicePage('home'); toggleMobileNav();" style="color: var(--primary-pink); font-weight: 700;">Home Services (Waxing, Threading, Facials, Mani-Pedi)</a></li>
+        </ul>
+      </li>
+      <li><a href="#gallery" onclick="showMainHomeView(); toggleMobileNav();">Our Work Gallery</a></li>
+      <li><a href="#packages" onclick="showMainHomeView(); toggleMobileNav();">Special Packages</a></li>
+      <li><a href="#testimonials" onclick="showMainHomeView(); toggleMobileNav();">Client Reviews</a></li>
+      <li><a href="#contact" onclick="showMainHomeView(); toggleMobileNav();">Contact & Directions</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <button class="btn btn-primary btn-block" onclick="toggleMobileNav(); openBookingModal();">Book Appointment Now</button>
+    </div>
+  </div>
+
+  <!-- MAIN HOME CONTENT VIEW -->
+  <main id="mainHomeView">
+    <!-- HERO SECTION WITH PASTEL PINK BEAMS CANVAS -->
+    <section class="hero-section" id="home">
+      <!-- Animated Pastel Pink Beams Canvas -->
+      <canvas id="beamsCanvas" class="beams-canvas"></canvas>
+      <div class="beams-overlay"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="pulse-dot"></span>
+            <span>Subtle Blush Pink Aesthetic Salon & Doorstep Home Services</span>
+          </div>
+          <h1 class="hero-title">
+            Unveil Your True Radiance at <span class="text-gradient">Siri Beauty Spot & Makeover</span>
+          </h1>
+          <p class="hero-subtitle">
+            Experience signature Hair Styling, Couture Draping, Luxury Nails, HD Makeup & Organic Skin Spa in-parlour — or enjoy luxury <strong>Doorstep Home Services</strong> (Waxing, Threading, Facials & Mani-Pedi).
+          </p>
+          
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
+              <span>Book Appointment</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="openServicePage('home')">
+              <span>Explore Home Services</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">10,000+</span>
+              <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">4.9 Star</span>
+              <span class="stat-label">Rating (1,200+ Reviews)</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Sanitised & Organic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Siri Beauty Spot Subtle Pink Ambiance" class="hero-img">
+            <div class="hero-badge hero-badge-1">
+              <div class="badge-text">
+                <strong>Doorstep Beauty Specialists</strong>
+                <span>Waxing, Threading & Home Spa</span>
+              </div>
+            </div>
+            <div class="hero-badge hero-badge-2">
+              <div class="badge-text">
+                <strong>Skin Spa Sanctuary</strong>
+                <span>HydraFacial & Glow Therapy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK CATEGORY SHOWCASE BAR -->
+    <section class="category-quickbar">
+      <div class="container">
+        <div class="quickbar-grid">
+          <div class="quick-card" onclick="openServicePage('hair')">
+            <div class="quick-img-wrap">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="Hair Styling Service">
+            </div>
+            <div class="quick-title">Hair Styling</div>
+            <span class="quick-arrow">→</span>
+          </div>
+
+          <div class="quick-card" onclick="openServicePage('draping')">
+            <div class="quick-img-wrap">
+              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80" alt="Draping Service">
+            </div>
+            <div class="quick-title">Draping</div>
+            <span class="quick-arrow">→</span>
+          </div>
+
+          <div class="quick-card" onclick="openServicePage('nails')">
+            <div class="quick-img-wrap">
+              <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80" alt="Nails Service">
+            </div>
+            <div class="quick-title">Nails</div>
+            <span class="quick-arrow">→</span>
+          </div>
+
+          <div class="quick-card" onclick="openServicePage('makeup')">
+            <div class="quick-img-wrap">
+              <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=400&q=80" alt="Makeup Services">
+            </div>
+            <div class="quick-title">Makeup Services</div>
+            <span class="quick-arrow">→</span>
+          </div>
+
+          <div class="quick-card" onclick="openServicePage('skin')">
+            <div class="quick-img-wrap">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" alt="Skin Spa Service">
+            </div>
+            <div class="quick-title">Skin Spa</div>
+            <span class="quick-arrow">→</span>
+          </div>
+
+          <div class="quick-card" onclick="openServicePage('home')" style="border: 2px dashed var(--primary-pink); background: var(--primary-pink-soft);">
+            <div class="quick-img-wrap" style="border-color: var(--primary-pink);">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" alt="Home Services">
+            </div>
+            <div class="quick-title" style="color: var(--primary-pink);">Home Services</div>
+            <span class="quick-arrow" style="opacity: 1;">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED SERVICES OVERVIEW SECTION -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="subhead">Bespoke Treatments</span>
+          <h2 class="section-title">Our Premium Services & Menu</h2>
+          <p class="section-desc">Click on any service category below or use the Services dropdown menu to open its full dedicated page with pricing, duration, and inclusions.</p>
+        </div>
+
+        <!-- Service Category Tabs -->
+        <div class="service-tabs" id="serviceTabs">
+          <button class="tab-btn active" data-category="hair" onclick="selectServiceCategory('hair')">
+            Hair Styling
+          </button>
+          <button class="tab-btn" data-category="draping" onclick="selectServiceCategory('draping')">
+            Draping
+          </button>
+          <button class="tab-btn" data-category="nails" onclick="selectServiceCategory('nails')">
+            Nails
+          </button>
+          <button class="tab-btn" data-category="makeup" onclick="selectServiceCategory('makeup')">
+            Makeup Services
+          </button>
+          <button class="tab-btn" data-category="skin" onclick="selectServiceCategory('skin')">
+            Skin Spa
+          </button>
+          <button class="tab-btn" data-category="home" onclick="selectServiceCategory('home')" style="border-color: var(--primary-pink);">
+            Home Services
+          </button>
+        </div>
+
+        <!-- Dynamic Service List Container -->
+        <div class="service-content-wrapper" id="serviceContentWrapper">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE SCROLLING BELT WORK GALLERY SECTION -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="subhead">Portfolio & Transformations</span>
+          <h2 class="section-title">Our Professional Work Gallery</h2>
+          <p class="section-desc">Explore our continuous scrolling showcase of signature creations, bridal draping, nail art, HD makeup, and home salon pamper setups.</p>
+        </div>
+
+        <!-- Gallery Category Filter Tabs -->
+        <div class="gallery-filters" id="galleryFilters">
+          <button class="filter-btn active" data-filter="all">All Works</button>
+          <button class="filter-btn" data-filter="hair">Hair Styling</button>
+          <button class="filter-btn" data-filter="draping">Draping</button>
+          <button class="filter-btn" data-filter="nails">Nails</button>
+          <button class="filter-btn" data-filter="makeup">Makeup</button>
+          <button class="filter-btn" data-filter="skin">Skin Spa</button>
+          <button class="filter-btn" data-filter="home">Home Services</button>
+        </div>
+      </div>
+
+      <!-- Infinite Scrolling Belt Marquee Container -->
+      <div class="marquee-belt-container">
+        <div class="marquee-track-wrap">
+          <div class="marquee-track" id="marqueeTrack1">
+            <!-- Track 1 items populated via JS -->
+          </div>
+        </div>
+
+        <div class="marquee-track-wrap">
+          <div class="marquee-track reverse" id="marqueeTrack2">
+            <!-- Track 2 reverse items populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Interactive Before & After Slider Showcase -->
+        <div class="transformation-showcase">
+          <div class="transformation-header">
+            <h3>Featured Transformation Showcase</h3>
+            <p>Drag the slider left or right to view the signature Hair Balayage & Skin Spa Renewal glow.</p>
+          </div>
+          
+          <div class="ba-slider-container" id="baSlider">
+            <div class="ba-image ba-before">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80" alt="Before treatment">
+              <span class="ba-label">Original Look</span>
+            </div>
+            <div class="ba-image ba-after" id="baAfterImage">
+              <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1000&q=80" alt="After transformation">
+              <span class="ba-label">Siri Glam Transformation</span>
+            </div>
+            <div class="ba-handle" id="baHandle">
+              <div class="ba-handle-line"></div>
+              <div class="ba-handle-button">↔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL PACKAGES SECTION -->
+    <section class="packages-section" id="packages">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="subhead">Curated Value Bundles</span>
+          <h2 class="section-title">Signature Pamper Packages</h2>
+          <p class="section-desc">Combine our top-rated services for complete head-to-toe pampering in-parlour or at your doorstep.</p>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="subhead">Client Love</span>
+          <h2 class="section-title">What Our Guests Say About Siri Beauty Spot</h2>
+        </div>
+
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & LOCATION SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="subhead">Visit Us or Book Home Service</span>
+          <h2 class="section-title">We Look Forward to Serving You</h2>
+          <p>Whether you need a quick doorstep waxing session, full body threading, herbal facial spa at home, or an in-parlour bridal makeover, our team at Siri Beauty Spot & Makeover is ready.</p>
+
+          <div class="info-item">
+            <div>
+              <strong>Address</strong>
+              <p>Siri Beauty Spot & Makeover, Road No. 36, Jubilee Hills / AS Rao Nagar, Hyderabad</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <strong>Appointments & Home Helpline</strong>
+              <p>+91 98765 43210 | +91 40 2345 6789</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <strong>Salon & Home Service Hours</strong>
+              <p>Monday - Sunday: 9:00 AM - 9:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card-box">
+          <h3>Send Us a Direct Enquiry</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" required placeholder="e.g. Ananya Sharma">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cPhone">Phone Number</label>
+                <input type="tel" id="cPhone" required placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label for="cService">Service Interested In</label>
+                <select id="cService">
+                  <option value="home">Home Services (Waxing, Threading, Facials, Mani-Pedi)</option>
+                  <option value="hair">Hair Styling</option>
+                  <option value="draping">Draping</option>
+                  <option value="nails">Nails</option>
+                  <option value="makeup">Makeup Services</option>
+                  <option value="skin">Skin Spa</option>
+                  <option value="bridal">Bridal Package</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message / Home Address / Preferences</label>
+              <textarea id="cMessage" rows="3" placeholder="Specify your preferred date, time slot, and home address..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Home Service Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED FULL-PAGE SERVICE DETAIL VIEW -->
+  <div id="servicePageView" class="service-page-view hidden">
+    <div class="service-page-banner" id="servicePageBanner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" onclick="showMainHomeView()">Home</a> / <span>Services</span> / <span id="breadcrumbCategory">Hair Styling</span>
+        </div>
+        <h1 id="servicePageTitle" class="service-page-title">Hair Styling & Couture Cut</h1>
+        <p id="servicePageTagline" class="service-page-tagline">Precision Haircuts, Balayage Highlights, Keratin Smoothing & Hair Spa</p>
+        <div class="service-page-actions">
+          <button class="btn btn-primary" onclick="openBookingForService(currentCategory, '')">Book This Service Category</button>
+          <button class="btn btn-secondary" onclick="showMainHomeView()">Back to Main Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container service-page-body">
+      <!-- Quick Navigation to Other Service Pages -->
+      <div class="service-switcher-bar">
+        <span>Explore Other Dedicated Service Pages:</span>
+        <div class="switcher-links">
+          <button class="switcher-btn" data-cat="hair" onclick="openServicePage('hair')">Hair Styling</button>
+          <button class="switcher-btn" data-cat="draping" onclick="openServicePage('draping')">Draping</button>
+          <button class="switcher-btn" data-cat="nails" onclick="openServicePage('nails')">Nails</button>
+          <button class="switcher-btn" data-cat="makeup" onclick="openServicePage('makeup')">Makeup Services</button>
+          <button class="switcher-btn" data-cat="skin" onclick="openServicePage('skin')">Skin Spa</button>
+          <button class="switcher-btn" data-cat="home" onclick="openServicePage('home')" style="border-color: var(--primary-pink); color: var(--primary-pink); font-weight: 700;">Home Services</button>
+        </div>
+      </div>
+
+      <div class="service-page-description-box" id="servicePageDescriptionBox">
+        <!-- Rendered via JS -->
+      </div>
+
+      <h3 class="section-title text-center" style="margin-top: 3rem; margin-bottom: 2rem;">Treatments & Pricing Menu</h3>
+      
+      <div id="servicePageGrid" class="service-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <a href="#home" onclick="showMainHomeView()" class="brand-logo">
+          <span class="logo-mark">S</span>
+          <div class="logo-text">
+            <span class="brand-name">Siri<span class="highlight-x"> Beauty Spot</span></span>
+            <span class="brand-sub">& Makeover</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Crafting modern subtle pink aesthetic luxury salon experiences & doorstep home services. Specializing in Hair Styling, Saree Draping, Gel Nail Art, HD Makeup, Skin Spa & Doorstep Beauty Care.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="Pinterest">Pinterest</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Dedicated Service Pages</h4>
+        <ul>
+          <li><a href="#service-view" onclick="openServicePage('home')">Home Services Page</a></li>
+          <li><a href="#service-view" onclick="openServicePage('hair')">Hair Styling Page</a></li>
+          <li><a href="#service-view" onclick="openServicePage('draping')">Draping Page</a></li>
+          <li><a href="#service-view" onclick="openServicePage('nails')">Nails Art & Spa Page</a></li>
+          <li><a href="#service-view" onclick="openServicePage('makeup')">Makeup Services Page</a></li>
+          <li><a href="#service-view" onclick="openServicePage('skin')">Skin Spa Page</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" onclick="showMainHomeView()">Home</a></li>
+          <li><a href="#gallery" onclick="showMainHomeView()">Work Gallery</a></li>
+          <li><a href="#packages" onclick="showMainHomeView()">Special Packages</a></li>
+          <li><a href="#testimonials" onclick="showMainHomeView()">Client Reviews</a></li>
+          <li><a href="#contact" onclick="showMainHomeView()">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe for exclusive doorstep home salon offers & private events.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed to Siri Beauty Spot Newsletter!');">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>© 2026 Siri Beauty Spot & Makeover. All Rights Reserved. Curated for JALSX.</p>
+        <p>Designed with Subtle Pink & Rose Gold Elegance.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      
+      <div class="modal-header">
+        <span class="badge-pill">Online & Home Appointment</span>
+        <h2>Book Your Siri Beauty Session</h2>
+        <p>Follow 3 easy steps to reserve your salon or doorstep home session.</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step step-1 active" id="step1Indicator">1. Service</div>
+        <div class="step-line"></div>
+        <div class="step step-2" id="step2Indicator">2. Date & Time</div>
+        <div class="step-line"></div>
+        <div class="step step-3" id="step3Indicator">3. Details</div>
+      </div>
+
+      <!-- Step 1: Service Selection -->
+      <div class="modal-step-content" id="step1Content">
+        <div class="form-group">
+          <label>Select Category</label>
+          <div class="category-radio-grid" id="modalCategoryGrid" style="grid-template-columns: repeat(3, 1fr);">
+            <label class="radio-card active">
+              <input type="radio" name="modalCategory" value="hair" checked onchange="updateModalServiceOptions('hair')">
+              <span>Hair Styling</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modalCategory" value="draping" onchange="updateModalServiceOptions('draping')">
+              <span>Draping</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modalCategory" value="nails" onchange="updateModalServiceOptions('nails')">
+              <span>Nails</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modalCategory" value="makeup" onchange="updateModalServiceOptions('makeup')">
+              <span>Makeup</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="modalCategory" value="skin" onchange="updateModalServiceOptions('skin')">
+              <span>Skin Spa</span>
+            </label>
+            <label class="radio-card" style="border-color: var(--primary-pink); background: var(--primary-pink-soft);">
+              <input type="radio" name="modalCategory" value="home" onchange="updateModalServiceOptions('home')">
+              <span>Home Service</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalServiceSelect">Select Specific Treatment</label>
+          <select id="modalServiceSelect" class="form-control">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="goToBookingStep(2)">Continue to Schedule →</button>
+      </div>
+
+      <!-- Step 2: Date & Time & Stylist -->
+      <div class="modal-step-content hidden" id="step2Content">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingDate">Preferred Date</label>
+            <input type="date" id="bookingDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="bookingTime">Preferred Time Slot</label>
+            <select id="bookingTime" class="form-control">
+              <option value="09:30 AM">09:30 AM - Morning Glow</option>
+              <option value="11:30 AM">11:30 AM - Midday Refresh</option>
+              <option value="02:00 PM">02:00 PM - Afternoon Spa</option>
+              <option value="04:30 PM">04:30 PM - Evening Pamper</option>
+              <option value="06:30 PM">06:30 PM - Sunset Glam</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingArtist">Preferred Master Stylist / Home Specialist</label>
+          <select id="bookingArtist" class="form-control">
+            <option value="Any Available Senior Home Specialist">Any Available Senior Home Specialist</option>
+            <option value="Riya Sharma (Senior Hair Specialist)">Riya Sharma (Senior Hair Specialist)</option>
+            <option value="Meera Roy (Bridal Draping & Makeup Artist)">Meera Roy (Bridal Draping & Makeup Artist)</option>
+            <option value="Ananya V. (Master Nail Artist & Skin Therapist)">Ananya V. (Master Nail Artist & Skin Therapist)</option>
+            <option value="Sravanti K. (Senior Home Waxing & Threading Expert)">Sravanti K. (Senior Home Waxing & Threading Expert)</option>
+          </select>
+        </div>
+
+        <div class="modal-actions-flex">
+          <button class="btn btn-outline" onclick="goToBookingStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="goToBookingStep(3)">Continue to Details →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Client Information -->
+      <div class="modal-step-content hidden" id="step3Content">
+        <form id="bookingFinalForm" onsubmit="handleBookingSubmit(event)">
+          <div class="form-group">
+            <label for="bName">Full Name *</label>
+            <input type="text" id="bName" class="form-control" required placeholder="e.g. Priya Kapoor">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bPhone">Phone Number *</label>
+              <input type="tel" id="bPhone" class="form-control" required placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label for="bEmail">Email Address</label>
+              <input type="email" id="bEmail" class="form-control" placeholder="priya@example.com">
+            </div>
+          </div>
+
+          <div class="booking-summary-box" id="bookingSummaryBox">
+            <!-- Summary populated dynamically -->
+          </div>
+
+          <div class="modal-actions-flex">
+            <button type="button" class="btn btn-outline" onclick="goToBookingStep(2)">← Back</button>
+            <button type="submit" class="btn btn-primary">Confirm & Book Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY ZOOM LIGHTBOX MODAL -->
+  <div class="lightbox-overlay" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img id="lightboxImg" src="" alt="Gallery Image Zoom">
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle">Title</h4>
+        <p id="lightboxCategory">Category</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
