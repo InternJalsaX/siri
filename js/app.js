@@ -15,7 +15,7 @@ let selectedBookingData = {
   email: ''
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+function startApp() {
   // 1. Initialize Animated Pastel Pink Beams Canvas Background
   initPastelPinkBeamsCanvas();
 
@@ -46,7 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Setup gallery filter listeners
   setupGalleryFilters();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
+}
 
 /* -------------------------------------------------------------
    ANIMATED PASTEL PINK BEAMS CANVAS BACKGROUND RENDERER
@@ -79,14 +85,19 @@ function initPastelPinkBeamsCanvas() {
   }
 
   function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const parent = canvas.parentElement || document.body;
-    canvas.width = parent.clientWidth * dpr;
-    canvas.height = parent.clientHeight * dpr;
+    const width = parent.clientWidth || window.innerWidth;
+    const height = parent.clientHeight || window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
     ctx.scale(dpr, dpr);
 
     const totalBeams = Math.floor(MINIMUM_BEAMS * 1.5);
-    beams = Array.from({ length: totalBeams }, () => createBeam(parent.clientWidth, parent.clientHeight));
+    beams = Array.from({ length: totalBeams }, () => createBeam(width, height));
   }
 
   resizeCanvas();
@@ -94,10 +105,12 @@ function initPastelPinkBeamsCanvas() {
 
   function resetBeam(beam, index, totalBeams) {
     const parent = canvas.parentElement || document.body;
-    const spacing = parent.clientWidth / 3;
+    const width = parent.clientWidth || window.innerWidth;
+    const height = parent.clientHeight || window.innerHeight;
+    const spacing = width / 3;
     const column = index % 3;
 
-    beam.y = parent.clientHeight + 150;
+    beam.y = height + 150;
     beam.x = column * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.5;
     beam.width = 60 + Math.random() * 90;
     beam.speed = 1.8 + Math.random() * 2.2;
@@ -128,7 +141,9 @@ function initPastelPinkBeamsCanvas() {
 
   function animate() {
     const parent = canvas.parentElement || document.body;
-    ctx.clearRect(0, 0, parent.clientWidth, parent.clientHeight);
+    const width = parent.clientWidth || window.innerWidth;
+    const height = parent.clientHeight || window.innerHeight;
+    ctx.clearRect(0, 0, width, height);
 
     beams.forEach((beam, index) => {
       beam.y -= beam.speed;
