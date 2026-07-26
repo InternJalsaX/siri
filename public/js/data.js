@@ -39,7 +39,7 @@ const salonData = {
       name: "Doorstep Home Services",
       tagline: "Waxing (Hand, Leg, Full Body), Threading, Herbal Facials & Mani-Pedi",
       description: "Experience private luxury salon pampering in the comfort of your home with sanitized medical-grade tools, organic Rica wax, gentle facial threading, herbal facials, and relaxing spa mani-pedi treatments.",
-      bannerImage: "images/ghibli_waxing.png"
+      bannerImage: "/images/ghibli_waxing.png"
     }
   },
 
@@ -194,7 +194,7 @@ const salonData = {
         title: 'Full Body, Hand & Leg Waxing at Home',
         price: '₹2,499',
         desc: 'Complete painless Rica/Honey waxing for full body, arms, and legs performed at your home by senior female beauticians.',
-        image: 'images/ghibli_waxing.png',
+        image: '/images/ghibli_waxing.png',
         features: ['Organic Rica / Chocolate Wax', 'Full Body + Arm & Leg Smoothness', 'Post-Wax Soothing Lavender Oil']
       },
       {
@@ -202,7 +202,7 @@ const salonData = {
         title: 'Gentle Eyebrow & Full Face Threading',
         price: '₹499',
         desc: 'Precision eyebrow sculpting, upper lip, chin & full face threading with anti-septic cooling gel at doorstep.',
-        image: 'images/ghibli_threading.png',
+        image: '/images/ghibli_threading.png',
         features: ['Zero-Irritation Threading', 'Custom Eyebrow Arch Sculpting', 'Cooling Aloe Vera Massage']
       },
       {
@@ -210,7 +210,7 @@ const salonData = {
         title: 'Doorstep Hair Styling & Hot Tool Blowdry',
         price: '₹1,499',
         desc: 'Professional blowdry, curling iron styling, and locks volume setting done at your home for parties and events.',
-        image: 'images/ghibli_hair_styling.png',
+        image: '/images/ghibli_hair_styling.png',
         features: ['Thermal Heat Protection', 'Volumizing Blowdry', 'Long-Lasting Waves']
       },
       {
@@ -218,7 +218,7 @@ const salonData = {
         title: 'Luxury Home Manicure & Pedicure Spa',
         price: '₹1,899',
         desc: 'Doorstep manicure & pedicure bath featuring herbal rose soak, Dead Sea salt scrub, callus softening & gel nail polish.',
-        image: 'images/ghibli_mani_pedi.png',
+        image: '/images/ghibli_mani_pedi.png',
         features: ['Aromatherapy Rose Foot Soak', 'Deep Cuticle & Heel Softening', 'Long-Wear Nail Polish Included']
       },
       {
@@ -226,7 +226,7 @@ const salonData = {
         title: 'Doorstep Glam Makeup Service',
         price: '₹3,499',
         desc: 'Radiant event makeup tailored to your outfit with flawless long-wear base and eye accentuation done at home.',
-        image: 'images/ghibli_makeup.png',
+        image: '/images/ghibli_makeup.png',
         features: ['HD Photo-Ready Base', 'Custom Lash Extensions', 'Long-Wearing Lip Color']
       },
       {
@@ -234,7 +234,7 @@ const salonData = {
         title: 'All-In-One Home Pamper Deluxe Package',
         price: '₹3,999',
         desc: 'Ultimate home salon experience combining Full Body Waxing, Eyebrow Threading, Glam Makeup & Luxe Mani-Pedi.',
-        image: 'images/ghibli_waxing.png',
+        image: '/images/ghibli_waxing.png',
         features: ['Complete Head-To-Toe Care', 'Sanitised Disposable Kits', 'Save ₹1,500 Bundled Savings']
       }
     ]
