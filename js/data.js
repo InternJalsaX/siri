@@ -6,28 +6,31 @@ const salonData = {
   // Service categories metadata
   categories: {
     hair: {
-      name: "Hair Styling & Couture Cut",
-      tagline: "Precision Haircuts, Balayage Highlights, Keratin Smoothing & Hair Spa",
-      description: "Step into our hair studio for signature cuts, hand-painted balayage, keratin smoothing, and deep restorative hair spa treatments.",
-      bannerImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80"
+      name: "Haircuts & Styling",
+      tagline: "Butterfly Cut, Wolf Cut, U Cut, Straight Cut, Blowdrying, Curls & Straightening",
+      description: "Specialized haircuts and hot tool styling services tailored to your face shape, texture, and preferences. Offering trending Butterfly Cuts, Wolf Cuts, classic U Cuts, Straight Cuts, together with professional Blowdrying, Bouncy Curls, and Silk Press Straightening.",
+      bannerImage: "images/ghibli_hair_styling.png"
     },
     draping: {
-      name: "Couture Draping & Styling",
-      tagline: "Bridal Saree Draping, Dupatta Pinning & Pre-Draped Couture",
-      description: "Flawless saree pleating and dupatta draping with zero-shift safety pinning for bridal silk sarees, heavy lehengas, and modern fusion drapes.",
-      bannerImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80"
+      name: "Saree & Dupatta Couture Draping",
+      title: "Saree & Dupatta Couture Draping",
+      tagline: "Royal Kanjeevaram, Lehenga Double Dupatta & Modern Pre-Draped Styling",
+      description: "Precision pleating, pinless non-slip security, and couture sculpting for brides, bridesmaids, and red-carpet festive occasions.",
+      bannerImage: "images/draping_royal_bridal.png"
     },
     nails: {
       name: "Nails & Spa Treatments",
-      tagline: "Gel Extensions, Acrylic Art, Chrome Nails & Botanical Mani-Pedi",
-      description: "Custom gel extensions adorned with rose gold foil, 3D art accents, and high-gloss topcoats paired with luxurious botanical spa mani-pedi treatments.",
-      bannerImage: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80"
+      title: "Nails & Spa Treatments",
+      tagline: "French Manicure, Basic Gel Polish, Bridal Extensions & Chrome / Cat Eye Art",
+      description: "Bespoke nail artistry featuring classic French tips, long-wearing basic gel polish, bridal extensions with gold foil accents, and luminous magnetic cat eye / chrome finishes.",
+      bannerImage: "images/nails_french.png?v=2000"
     },
     makeup: {
-      name: "Makeup Services & HD Glam",
-      tagline: "Bridal HD Airbrush Makeup, Engagement Soft Glam & Party Makeup",
-      description: "Waterproof, 24-hour transfer-proof airbrush makeup tailored for bridal occasions, celebrations, and high-definition photography.",
-      bannerImage: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1200&q=80"
+      name: "Makeup Services & Glam",
+      title: "Makeup Services & Glam",
+      tagline: "Bridal Makeup Look, Engagement Look & Party Glam",
+      description: "Couture bridal transformations with traditional Matha Patti & Nath synergy, elegant engagement ceremony makeup, and luminous red-carpet party glam.",
+      bannerImage: "images/makeup_bridal.png?v=4000"
     },
     skin: {
       name: "Skin Spa & Facials",
@@ -39,7 +42,7 @@ const salonData = {
       name: "Doorstep Home Services",
       tagline: "Waxing (Hand, Leg, Full Body), Threading, Herbal Facials & Mani-Pedi",
       description: "Experience private luxury salon pampering in the comfort of your home with sanitized medical-grade tools, organic Rica wax, gentle facial threading, herbal facials, and relaxing spa mani-pedi treatments.",
-      bannerImage: "/images/ghibli_waxing.png"
+      bannerImage: "images/ghibli_waxing.png"
     }
   },
 
@@ -48,35 +51,66 @@ const salonData = {
     hair: [
       {
         id: 'h1',
-        title: 'Balayage & Dimensional Highlights',
-        price: '₹5,499',
-        desc: 'Hand-painted seamless sun-kissed hair coloring with rich gloss seal treatment & customized tone.',
-        image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80',
-        features: ['Bespoke Color Matching', 'Olaplex Bond Protection', 'Blowdry & Wave Finish']
+        title: 'Butterfly Cut (Layered Volume)',
+        duration: '60 Mins',
+        price: '₹1,299',
+        desc: 'Voluminous layered cut with face-framing curtain bangs and light feathering for effortless bounce and movement.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Face-Framing Layers', 'Curtain Bangs Styling', 'Volumizing Blowdry']
       },
       {
         id: 'h2',
-        title: 'Precision Cut & Couture Style',
+        title: 'Wolf Cut (Shag & Texture)',
+        duration: '60 Mins',
         price: '₹1,499',
-        desc: 'Face-framing signature haircut tailored to your hair texture, completed with hot tool styling.',
-        image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-        features: ['Deep Cleansing Wash', 'Scalp Refresh Massage', 'Thermal Heat Styling']
+        desc: 'Edgy, textured shag cut blending short crown layers with soft wispy ends for bold modern movement.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Textured Shag Layers', 'Crown Volume Accent', 'Custom Fringe & Styling']
       },
       {
         id: 'h3',
-        title: 'Keratin Smoothing & Frizz Renewal',
-        price: '₹6,499',
-        desc: 'Infuse pure keratin proteins to eliminate 95% frizz and achieve silky, luminous hair for 4+ months.',
-        image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-        features: ['Formaldehyde-Free Formula', 'Intense Moisture Seal', 'Includes Take-Home Care Guide']
+        title: 'Classic U Cut & V Cut',
+        duration: '45 Mins',
+        price: '₹899',
+        desc: 'Smooth U-shaped perimeter haircut providing natural curve, clean ends, and balanced weight distribution.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Precision Perimeter Trim', 'Split-End Removal', 'Smooth Wash & Conditioning']
       },
       {
         id: 'h4',
-        title: 'Restorative Organic Hair Spa',
-        price: '₹2,199',
-        desc: 'Deep nourishing scalp detox with steam infusion, essential oils & extended neck relaxation massage.',
-        image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-        features: ['Argan & Rosehip Elixir', 'Aromatherapy Steam', 'Blowdry Finish']
+        title: 'Precision Straight Cut',
+        duration: '30 Mins',
+        price: '₹699',
+        desc: 'Blunt, crisp edge straight cut creating a sleek, healthy look for fine or thick hair textures.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Zero-Gap Edge Alignment', 'Nourishing Serum Finish', 'Comb-Through Blowout']
+      },
+      {
+        id: 'h5',
+        title: 'Signature Blowdrying & Blowout',
+        duration: '45 Mins',
+        price: '₹799',
+        desc: 'Professional round-brush blowout delivering glass shine, root lift, and long-lasting salon volume.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Heat Protectant Shield', 'Round Brush Lift', 'High-Gloss Shine Serum']
+      },
+      {
+        id: 'h6',
+        title: 'Glamour Bouncy Curls & Waves',
+        duration: '50 Mins',
+        price: '₹1,199',
+        desc: 'Red carpet curling wand or iron styling creating soft beach waves or high-definition romantic curls.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Long-Hold Setting Spray', 'Custom Curl Diameter', 'Flexible Motion Hold']
+      },
+      {
+        id: 'h7',
+        title: 'Silk Press Thermal Straightening',
+        duration: '60 Mins',
+        price: '₹1,299',
+        desc: 'Ultra-sleek, mirror-shine thermal straightening with ceramic flat iron precision and anti-frizz seal.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Argan Thermal Barrier', 'Frizz-Proof Humidity Shield', 'Silky Mirror Finish']
       }
     ],
 
@@ -84,80 +118,107 @@ const salonData = {
       {
         id: 'd1',
         title: 'Royal Bridal Saree Draping',
+        duration: '45 Mins',
         price: '₹1,499',
-        desc: 'Flawless pleating & heavy silk saree draping with non-slip safety pinning and waist accentuation.',
-        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
-        features: ['Zero-Shift Pleat Pinning', 'Includes Shapewear Setup', 'Traditional & Modern Pleats']
+        desc: 'Flawless pleating & heavy silk Kanjeevaram saree draping with non-slip safety pinning and waist accentuation.',
+        image: 'images/draping_royal_bridal.png?v=1000',
+        features: ['Zero-Shift Pleat Pinning', 'Includes Shapewear Setup', 'Traditional Kanjeevaram Pleats']
       },
       {
         id: 'd2',
         title: 'Lehenga & Double Dupatta Styling',
+        duration: '50 Mins',
         price: '₹1,999',
-        desc: 'Couture double dupatta draping for brides (head veil + shoulder drape) crafted for photogenic movement.',
-        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        desc: 'Couture double dupatta draping for brides (head veil + shoulder drape) crafted for photogenic grace and movement.',
+        image: 'images/draping_lehenga_dupatta.png?v=1000',
         features: ['Veil Weight Balance', 'Crown Pinning Security', 'Custom Fold Sculpting']
       },
       {
         id: 'd3',
         title: 'Modern Pre-Draped Saree Styling',
+        duration: '30 Mins',
         price: '₹1,299',
-        desc: 'Contemporary quick drape for cocktail parties, fusion Indo-western gowns, and dhoti saree styles.',
-        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
-        features: ['Experimental Pleat Styles', 'Belted Accentuation', 'Fast Execution']
+        desc: 'Contemporary pre-pleated box fold saree draping with crisp borders and hassle-free quick wear setup.',
+        image: 'images/draping_predraped_saree.png?v=1000',
+        features: ['Pre-Pleated Box Folding', 'Belted Accentuation', 'Fast Hassle-Free Wear']
       }
     ],
 
     nails: [
       {
         id: 'n1',
-        title: 'Gel Nail Extensions & Art',
-        price: '₹2,799',
-        desc: 'Full set of lightweight gel extensions customized with ombre, 3D floral art or rose gold foils.',
-        image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80',
-        features: ['Non-Damaging Gel Formula', 'LED Cure Shield', 'Includes Free Cuticle Treatment']
+        title: 'Classic French Manicure / Extensions',
+        duration: '60 Mins',
+        price: '₹1,499',
+        desc: 'Clean, elegant white-tip French manicure or full set gel extensions tailored with high-gloss smile line perfection.',
+        image: 'images/nails_french.png?v=3000',
+        features: ['Precision Smile Line Art', 'High-Gloss Topcoat', 'Long-Lasting Non-Chip Seal']
       },
       {
         id: 'n2',
-        title: 'Chrome & Mirror Polish Finish',
-        price: '₹1,699',
-        desc: 'Ultra-luminous reflective chrome powders buffed over long-wearing gel polish base.',
-        image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80',
-        features: ['Rose Gold / Silver Mirror', 'High-Gloss Topcoat', '3-Week Chip Guarantee']
+        title: 'Basic Gel Polish Application',
+        duration: '45 Mins',
+        price: '₹999',
+        desc: 'Vibrant, chip-resistant gel polish in your favorite pastel mauve or rich hues cured under LED light for 3+ weeks.',
+        image: 'images/nails_basic_gel.png?v=3000',
+        features: ['100+ Gel Shade Palette', 'Nourishing Cuticle Care', '3-Week Gloss Guarantee']
       },
       {
         id: 'n3',
-        title: 'Luxury Botanical Mani-Pedi Spa',
-        price: '₹2,199',
-        desc: 'Rose petal bath soak, Dead Sea salt scrub, callus softening, mask, and hot stone massage.',
-        image: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80',
-        features: ['Organic Himalayan Salt Soak', 'Paraffin Wax Deep Moisture', 'Full Polish Finish']
+        title: 'Rose Gold Marble & Quartz Gel Art',
+        duration: '75 Mins',
+        price: '₹1,999',
+        desc: 'Bespoke hand-drawn quartz marble veins accented with genuine 24K rose gold leaf foil overlays.',
+        image: 'images/nails_marble.png?v=3000',
+        features: ['Hand-Drawn Marble Veining', '24K Rose Gold Foil Accents', 'High-Shine Topcoat Shield']
+      },
+      {
+        id: 'n4',
+        title: 'Bridal Nail Extensions & Mehndi Glam',
+        duration: '90 Mins',
+        price: '₹2,499',
+        desc: 'Regal bridal extensions adorned with delicate gold foil accents, pearl embellishments, and Mehndi design synergy.',
+        image: 'images/nails_bridal.png?v=3000',
+        features: ['Gold Leaf & Pearl Accents', 'Custom Bridal Nail Length', 'Complementary Hand Massage']
+      },
+      {
+        id: 'n5',
+        title: 'Chrome & Velvet Cat-Eye Polish',
+        duration: '60 Mins',
+        price: '₹1,799',
+        desc: 'Luminous reflective chrome powder & magnetic cat-eye polish creating dimensional multi-angle light shifts.',
+        image: 'images/nails_chrome_cateye.png?v=3000',
+        features: ['Magnetic 3D Cat-Eye Beam', 'Mirror Chrome Metallic Finish', 'UV/LED Dual Cure Shield']
       }
     ],
 
     makeup: [
       {
         id: 'm1',
-        title: 'Bridal HD Airbrush Glam',
+        title: 'Bridal Makeup Look',
+        duration: '180 Mins',
         price: '₹14,999',
-        desc: 'Waterproof, 24-hour transfer-proof airbrush makeup for high-definition photography with mink lashes.',
-        image: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80',
-        features: ['Includes Skin Prep Therapy', 'Custom Lash Extensions', 'Touch-Up Kit Provided']
+        desc: 'Regal bridal makeup look featuring traditional Matha Patti, Nath accentuation, flawless waterproof base, and custom lashes.',
+        image: 'images/makeup_bridal.png?v=4000',
+        features: ['Traditional Bridal Jewelry Synergy', '24-Hour Waterproof Finish', 'Custom Lash Extensions & Touch-Up Kit']
       },
       {
         id: 'm2',
-        title: 'Engagement & Reception Makeup',
+        title: 'Engagement Makeup Look',
+        duration: '120 Mins',
         price: '₹7,999',
-        desc: 'Radiant soft-glam focus on luminous skin, sculpted cheekbones, and soft dusky rose tones.',
-        image: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80',
-        features: ['Premium Luxury Products', 'Hair Styling Included', 'Jewelry Pinning']
+        desc: 'Elegant engagement ceremony makeup look highlighting luminous skin, dusky rose blush, and sculpted diamond choker synergy.',
+        image: 'images/makeup_engagement.png?v=4000',
+        features: ['Luminous Soft Glam Focus', 'Premium International Makeup', 'Hair Styling & Jewelry Setting']
       },
       {
         id: 'm3',
-        title: 'Celebration & Party Glam',
-        price: '₹3,999',
-        desc: 'Chic event makeup tailored to your outfit and occasion with flawless base and eye enhancement.',
-        image: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80',
-        features: ['Long-Wear Base', 'Eye Accentuation', 'Lip Color Customization']
+        title: 'Party Glam Makeup Look',
+        duration: '75 Mins',
+        price: '₹4,999',
+        desc: 'Red-carpet party glam look featuring serene champagne shimmer, soft pink lips, and chic red carpet elegance.',
+        image: 'images/makeup_party_glam.png?v=4000',
+        features: ['Shimmer Eye Accentuation', 'Outfit & Theme Customization', 'High-Shine Gloss Finish']
       }
     ],
 
@@ -165,6 +226,7 @@ const salonData = {
       {
         id: 's1',
         title: 'Medical-Grade HydraFacial Glow',
+        duration: '75 Mins',
         price: '₹4,299',
         desc: '6-in-1 vortex extraction, hyaluronic infusion, LED light therapy & cold hammer pore tightening.',
         image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
@@ -173,6 +235,7 @@ const salonData = {
       {
         id: 's2',
         title: 'Instant Glow & De-Tan Therapy',
+        duration: '60 Mins',
         price: '₹2,199',
         desc: 'Gentle fruit enzyme exfoliation, licorice root de-tan pack & oxygen boost for clear complexion.',
         image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
@@ -181,6 +244,7 @@ const salonData = {
       {
         id: 's3',
         title: '24K Gold & Rose Anti-Aging Spa',
+        duration: '90 Mins',
         price: '₹3,999',
         desc: 'Luxury anti-oxidant facial featuring 24K nano gold leaf massage & damask rose firming mask.',
         image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
@@ -192,65 +256,72 @@ const salonData = {
       {
         id: 'hm1',
         title: 'Full Body, Hand & Leg Waxing at Home',
+        duration: '90 Mins',
         price: '₹2,499',
         desc: 'Complete painless Rica/Honey waxing for full body, arms, and legs performed at your home by senior female beauticians.',
-        image: '/images/ghibli_waxing.png',
+        image: 'images/ghibli_waxing.png',
         features: ['Organic Rica / Chocolate Wax', 'Full Body + Arm & Leg Smoothness', 'Post-Wax Soothing Lavender Oil']
       },
       {
         id: 'hm2',
         title: 'Gentle Eyebrow & Full Face Threading',
+        duration: '35 Mins',
         price: '₹499',
         desc: 'Precision eyebrow sculpting, upper lip, chin & full face threading with anti-septic cooling gel at doorstep.',
-        image: '/images/ghibli_threading.png',
+        image: 'images/ghibli_threading.png',
         features: ['Zero-Irritation Threading', 'Custom Eyebrow Arch Sculpting', 'Cooling Aloe Vera Massage']
       },
       {
         id: 'hm3',
-        title: 'Doorstep Hair Styling & Hot Tool Blowdry',
+        title: 'Doorstep Haircuts & Styling',
+        duration: '60 Mins',
         price: '₹1,499',
-        desc: 'Professional blowdry, curling iron styling, and locks volume setting done at your home for parties and events.',
-        image: '/images/ghibli_hair_styling.png',
-        features: ['Thermal Heat Protection', 'Volumizing Blowdry', 'Long-Lasting Waves']
+        desc: 'Butterfly Cut, Wolf Cut, U Cut, Straight Cut, Blowdrying, Bouncy Curls or Straightening done at your home.',
+        image: 'images/ghibli_hair_styling.png',
+        features: ['Butterfly / Wolf Cut Precision', 'Thermal Heat Protection', 'Long-Lasting Waves & Curls']
       },
       {
         id: 'hm4',
         title: 'Luxury Home Manicure & Pedicure Spa',
+        duration: '75 Mins',
         price: '₹1,899',
         desc: 'Doorstep manicure & pedicure bath featuring herbal rose soak, Dead Sea salt scrub, callus softening & gel nail polish.',
-        image: '/images/ghibli_mani_pedi.png',
+        image: 'images/ghibli_mani_pedi.png',
         features: ['Aromatherapy Rose Foot Soak', 'Deep Cuticle & Heel Softening', 'Long-Wear Nail Polish Included']
       },
       {
         id: 'hm5',
         title: 'Doorstep Glam Makeup Service',
+        duration: '75 Mins',
         price: '₹3,499',
         desc: 'Radiant event makeup tailored to your outfit with flawless long-wear base and eye accentuation done at home.',
-        image: '/images/ghibli_makeup.png',
+        image: 'images/ghibli_makeup.png',
         features: ['HD Photo-Ready Base', 'Custom Lash Extensions', 'Long-Wearing Lip Color']
       },
       {
         id: 'hm6',
         title: 'All-In-One Home Pamper Deluxe Package',
+        duration: '150 Mins',
         price: '₹3,999',
-        desc: 'Ultimate home salon experience combining Full Body Waxing, Eyebrow Threading, Glam Makeup & Luxe Mani-Pedi.',
-        image: '/images/ghibli_waxing.png',
+        desc: 'Ultimate home salon experience combining Full Body Waxing, Eyebrow Threading, Haircuts/Styling & Luxe Mani-Pedi.',
+        image: 'images/ghibli_waxing.png',
         features: ['Complete Head-To-Toe Care', 'Sanitised Disposable Kits', 'Save ₹1,500 Bundled Savings']
       }
     ]
   },
 
-  // Work Gallery Portfolio (Real Human Results)
+  // Work Gallery Portfolio
   gallery: [
-    { id: 'g1', category: 'hair', title: 'Honey Balayage Waves', image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g2', category: 'draping', title: 'Royal Silk Saree Drape', image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g3', category: 'nails', title: 'Rose Gold Chrome Gel Nails', image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g4', category: 'makeup', title: 'Bridal HD Soft Glam Look', image: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g5', category: 'skin', title: 'Post-HydraFacial Glow', image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g6', category: 'draping', title: 'Couture Double Dupatta Drape', image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g7', category: 'hair', title: 'Keratin Silk Finish Hair', image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g8', category: 'nails', title: '3D Floral Gel Extension Art', image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80' },
-    { id: 'g9', category: 'home', title: 'Doorstep Organic Skin Care', image: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80' }
+    { id: 'g1', category: 'makeup', title: 'Royal Bridal Makeup Look', image: 'images/makeup_bridal.png?v=4000' },
+    { id: 'g2', category: 'makeup', title: 'Engagement Ceremony Look', image: 'images/makeup_engagement.png?v=4000' },
+    { id: 'g3', category: 'makeup', title: 'Red Carpet Party Glam Look', image: 'images/makeup_party_glam.png?v=4000' },
+    { id: 'g4', category: 'nails', title: 'Classic French Manicure', image: 'images/nails_french.png?v=3000' },
+    { id: 'g5', category: 'nails', title: 'Chrome & Cat Eye Art', image: 'images/nails_chrome_cateye.png?v=3000' },
+    { id: 'g6', category: 'nails', title: 'Bridal Nail Extensions', image: 'images/nails_bridal.png?v=3000' },
+    { id: 'g7', category: 'draping', title: 'Royal Bridal Saree Draping', image: 'images/draping_royal_bridal.png' },
+    { id: 'g8', category: 'draping', title: 'Lehenga & Double Dupatta Styling', image: 'images/draping_lehenga_dupatta.png' },
+    { id: 'g9', category: 'draping', title: 'Modern Pre-Draped Saree Styling', image: 'images/draping_predraped_saree.png' },
+    { id: 'g10', category: 'home', title: 'Eyebrow Threading & Waxing Care', image: 'images/ghibli_threading.png' }
   ],
 
   // Signature Value Packages
@@ -265,7 +336,7 @@ const salonData = {
       inclusions: [
         'Bridal HD Airbrush Makeup',
         'Royal Saree / Lehenga Draping',
-        'Bridal Hair Styling & Veil Pinning',
+        'Bridal Haircuts & Curls Styling',
         'Gel Nail Extensions & Art',
         'HydraFacial Glow Pre-Prep Session'
       ]
@@ -280,7 +351,7 @@ const salonData = {
       inclusions: [
         'Full Body, Hand & Leg Waxing',
         'Eyebrow & Upper Lip Threading',
-        'Doorstep Hair Styling / Glam Makeup',
+        'Butterfly / Wolf Cut or Hair Styling',
         'Spa Manicure & Pedicure Petal Soak',
         'Sanitised Single-Use Disposable Kit'
       ]
@@ -294,7 +365,7 @@ const salonData = {
       badge: 'Popular Combo',
       inclusions: [
         'Instant Glow Skin Spa Facial',
-        'Organic Scalp Detox Hair Spa',
+        'Butterfly / Wolf Cut & Blowdry',
         'Luxury Mani-Pedi Botanical Soak',
         'Eyebrow & Upper Lip Threading'
       ]
@@ -308,21 +379,21 @@ const salonData = {
       name: 'Ananya Reddy',
       role: 'Bride',
       rating: '5 / 5 Rating',
-      quote: 'Siri Beauty Spot & Makeover created the exact subtle pink aesthetic I dreamed of for my bridal look. The draping remained flawless for 10 hours!'
+      quote: 'Siri Beauty Spot & Makeover gave me the most stunning Butterfly Cut and bouncy curls for my engagement party! The draping was also zero-shift.'
     },
     {
       id: 't2',
       name: 'Sravanti Verma',
       role: 'Home Salon Client',
       rating: '5 / 5 Rating',
-      quote: 'The Home Service waxing, threading, and mani-pedi was so hygienic and relaxing. Booking through their application was super smooth!'
+      quote: 'Got a Wolf Cut and straight hair blowout at home along with waxing. The stylist was gentle, skilled, and brought sanitized tools.'
     },
     {
       id: 't3',
       name: 'Priya Sharma',
       role: 'Fashion Blogger',
       rating: '5 / 5 Rating',
-      quote: 'Got doorstep spa mani-pedi & full body waxing. The beautician was punctual, polite, and brought sanitized kits.'
+      quote: 'Their Silk Press Straightening and U Cut turned out silky soft with high shine. Absolutely love Siri Beauty Spot & Makeover!'
     }
   ]
 };
