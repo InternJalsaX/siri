@@ -15,7 +15,7 @@ let selectedBookingData = {
   email: ''
 };
 
-function startApp() {
+document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize Animated Pastel Pink Beams Canvas Background
   initPastelPinkBeamsCanvas();
 
@@ -46,12 +46,17 @@ function startApp() {
 
   // 6. Setup gallery filter listeners
   setupGalleryFilters();
-}
+});
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', startApp);
-} else {
-  startApp();
+/* -------------------------------------------------------------
+   MEGAMENU DROPDOWN TOGGLE CONTROLLER
+   ------------------------------------------------------------- */
+function toggleServicesDropdown(e) {
+  if (e) e.preventDefault();
+  const dropdown = document.getElementById('servicesDropdown');
+  if (dropdown) {
+    dropdown.classList.toggle('open');
+  }
 }
 
 /* -------------------------------------------------------------
@@ -85,19 +90,14 @@ function initPastelPinkBeamsCanvas() {
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = window.devicePixelRatio || 1;
     const parent = canvas.parentElement || document.body;
-    const width = parent.clientWidth || window.innerWidth;
-    const height = parent.clientHeight || window.innerHeight;
-
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
+    canvas.width = parent.clientWidth * dpr;
+    canvas.height = parent.clientHeight * dpr;
     ctx.scale(dpr, dpr);
 
     const totalBeams = Math.floor(MINIMUM_BEAMS * 1.5);
-    beams = Array.from({ length: totalBeams }, () => createBeam(width, height));
+    beams = Array.from({ length: totalBeams }, () => createBeam(parent.clientWidth, parent.clientHeight));
   }
 
   resizeCanvas();
@@ -105,12 +105,10 @@ function initPastelPinkBeamsCanvas() {
 
   function resetBeam(beam, index, totalBeams) {
     const parent = canvas.parentElement || document.body;
-    const width = parent.clientWidth || window.innerWidth;
-    const height = parent.clientHeight || window.innerHeight;
-    const spacing = width / 3;
+    const spacing = parent.clientWidth / 3;
     const column = index % 3;
 
-    beam.y = height + 150;
+    beam.y = parent.clientHeight + 150;
     beam.x = column * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.5;
     beam.width = 60 + Math.random() * 90;
     beam.speed = 1.8 + Math.random() * 2.2;
@@ -141,9 +139,7 @@ function initPastelPinkBeamsCanvas() {
 
   function animate() {
     const parent = canvas.parentElement || document.body;
-    const width = parent.clientWidth || window.innerWidth;
-    const height = parent.clientHeight || window.innerHeight;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, parent.clientWidth, parent.clientHeight);
 
     beams.forEach((beam, index) => {
       beam.y -= beam.speed;
@@ -183,12 +179,17 @@ function openServicePage(category) {
   const serviceView = document.getElementById('servicePageView');
   const catData = salonData.categories[category] || salonData.categories['hair'];
 
+  // Close megamenu if open
+  const dropdown = document.getElementById('servicesDropdown');
+  if (dropdown) dropdown.classList.remove('open');
+
   if (homeView && serviceView) {
     homeView.classList.add('hidden');
     serviceView.classList.remove('hidden');
 
-    document.getElementById('breadcrumbCategory').innerText = catData.name;
-    document.getElementById('servicePageTitle').innerText = catData.name;
+    const categoryTitle = catData.name || catData.title || 'Service Category';
+    document.getElementById('breadcrumbCategory').innerText = categoryTitle;
+    document.getElementById('servicePageTitle').innerText = categoryTitle;
     document.getElementById('servicePageTagline').innerText = catData.tagline;
 
     const descBox = document.getElementById('servicePageDescriptionBox');
@@ -216,6 +217,13 @@ function openServicePage(category) {
   }
 }
 
+function toggleFeatureSelection(liElement, e) {
+  if (e) e.stopPropagation();
+  liElement.classList.toggle('selected');
+  const title = liElement.innerText.replace('✓', '').trim();
+  showToast(liElement.classList.contains('selected') ? `Selected feature: ${title}` : `Deselected: ${title}`);
+}
+
 function renderServicePageGrid(cat) {
   const grid = document.getElementById('servicePageGrid');
   if (!grid) return;
@@ -230,22 +238,26 @@ function renderServicePageGrid(cat) {
   let html = '';
   serviceList.forEach(item => {
     html += `
-      <div class="service-card">
-        <div class="service-card-banner">
+      <div class="service-card interactive-card">
+        <div class="service-card-banner" onclick="openLightbox('${item.image}', '${item.title}', '${item.price}')" title="Click to view full image zoom">
           <img src="${item.image}" alt="${item.title}">
           <span class="service-price-tag">${item.price}</span>
+          <span class="expand-badge">🔍 Zoom Artwork ↗</span>
         </div>
         <div class="service-card-body">
+          <span class="service-duration">Duration: ${item.duration}</span>
           <h3 class="service-card-title">${item.title}</h3>
           <p class="service-card-desc">${item.desc}</p>
           
-          <ul class="service-features-list">
-            ${item.features.map(f => `<li>${f}</li>`).join('')}
+          <ul class="service-features-list interactive-features">
+            ${item.features.map(f => `<li onclick="toggleFeatureSelection(this, event)" title="Click to toggle feature">${f}</li>`).join('')}
           </ul>
-          
-          <button class="btn btn-primary btn-block" onclick="openBookingForService('${cat}', '${item.title}')">
-            Reserve This Treatment
-          </button>
+
+          <div class="service-card-actions">
+            <button class="btn btn-primary btn-block" onclick="openBookingForService('${cat}', '${item.title}')">
+              Reserve This Treatment
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -286,22 +298,26 @@ function renderServices(cat) {
   let html = `<div class="service-grid">`;
   serviceList.forEach(item => {
     html += `
-      <div class="service-card">
-        <div class="service-card-banner">
+      <div class="service-card interactive-card">
+        <div class="service-card-banner" onclick="openLightbox('${item.image}', '${item.title}', '${item.price}')" title="Click to view full image zoom">
           <img src="${item.image}" alt="${item.title}">
           <span class="service-price-tag">${item.price}</span>
+          <span class="expand-badge">🔍 Zoom Artwork ↗</span>
         </div>
         <div class="service-card-body">
+          <span class="service-duration">Duration: ${item.duration}</span>
           <h3 class="service-card-title">${item.title}</h3>
           <p class="service-card-desc">${item.desc}</p>
           
-          <ul class="service-features-list">
-            ${item.features.map(f => `<li>${f}</li>`).join('')}
+          <ul class="service-features-list interactive-features">
+            ${item.features.map(f => `<li onclick="toggleFeatureSelection(this, event)" title="Click to toggle feature">${f}</li>`).join('')}
           </ul>
           
-          <button class="btn btn-secondary btn-block" onclick="openServicePage('${cat}')">
-            Open Dedicated Service Page →
-          </button>
+          <div class="service-card-actions">
+            <button class="btn btn-secondary btn-block" onclick="openServicePage('${cat}')">
+              Open Dedicated Service Page →
+            </button>
+          </div>
         </div>
       </div>
     `;
